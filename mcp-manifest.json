@@ -1,0 +1,38 @@
+{
+  "mcp_version": "2026-07-28",
+  "protocol_versions": [
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18"
+  ],
+  "name": "imotigreece-property-search",
+  "title": "ImotiGreece Property Search",
+  "endpoint": "https://imotigreece.com/mcp/",
+  "transport": "streamable-http",
+  "description": "Read-only MCP server for property search and market statistics in Halkidiki and Thessaloniki, Greece: Sithonia, Kassandra, Nea Kallikratia, Thessaloniki, Athos coast.",
+  "auth": {
+    "type": "bearer"
+  },
+  "capabilities": [
+    "tools"
+  ],
+  "tools": [
+    "search_properties",
+    "get_market_stats",
+    "get_property_details"
+  ],
+  "categories": [
+    "real-estate",
+    "travel"
+  ],
+  "languages": [
+    "bg",
+    "mk",
+    "en",
+    "el"
+  ],
+  "contact": "office@imotigreece.com",
+  "privacy_policy": "https://imotigreece.com/politika-za-poveritelnost/",
+  "documentation": "https://imotigreece.com/",
+  "icon": "https://imotigreece.com/wp-content/uploads/2026/10/logo_imotigreece.png"
+}

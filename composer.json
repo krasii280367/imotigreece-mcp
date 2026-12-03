@@ -1,0 +1,9 @@
+{
+  "require": {
+    "logiscape/mcp-sdk-php": "^2.0"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "no-dev": true
+  }
+}

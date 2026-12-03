@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.imotigreece/mcp",
+  "title": "ImotiGreece Property Search",
+  "description": "Property search, market stats and listing details for Halkidiki and Thessaloniki, Greece.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://imotigreece.com/mcp/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token issued by imotigreece.com",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+config.php
+.env
+vendor/
+mcp_sessions/
+mcp_data/
+logs/
+registry/key.pem
+registry/mcp-registry-auth
+*.tmp
