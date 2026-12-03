@@ -7,3 +7,5 @@ logs/
 registry/key.pem
 registry/mcp-registry-auth
 *.tmp
+
+.claude-flow/
