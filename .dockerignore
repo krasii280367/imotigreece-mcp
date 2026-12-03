@@ -1,0 +1,10 @@
+.git
+.gitignore
+vendor
+config.php
+.env
+mcp_sessions
+mcp_data
+logs
+registry
+*.tmp

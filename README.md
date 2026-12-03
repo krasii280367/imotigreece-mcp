@@ -51,6 +51,20 @@ curl -s -X POST https://imotigreece.com/mcp/ \
   -d '{"jsonrpc":"2.0","method":"server/discover","id":1,"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{},"io.modelcontextprotocol/clientInfo":{"name":"curl","version":"1"}}}'
 ```
 
+## Stdio bridge (Docker / Glama / MCP Inspector)
+
+The hosted server is Streamable HTTP. For stdio-only clients, `stdio-server.php` exposes the same three tools and forwards calls to the hosted endpoint.
+
+```bash
+docker build -t imotigreece-mcp-stdio .
+docker run -i --rm -e IG_MCP_TOKEN="<bearer-token>" imotigreece-mcp-stdio
+```
+
+- Without `IG_MCP_TOKEN`, `initialize` and `tools/list` still work (useful for Glama introspection); tool calls return a clear configuration error.
+- `IG_MCP_ENDPOINT` defaults to `https://imotigreece.com/mcp/`.
+- The token is passed at runtime and is never baked into the image.
+- Glama: the repository includes `glama.json` and a `Dockerfile` with a stdio entrypoint. The hosted endpoint can also be listed via Glama's hosted connectors/registry sync.
+
 ## Security
 
 - Static Bearer token; constant-time comparison; token never logged.
