@@ -39,7 +39,9 @@ if ( is_file( $ig_mcp_config_file ) ) {
 		$ig_mcp_config = array_merge( $ig_mcp_config, $ig_mcp_loaded );
 	}
 }
-if ( '' === (string) $ig_mcp_config['token'] ) {
+$ig_mcp_public = defined( 'IG_MCP_PUBLIC' ) && IG_MCP_PUBLIC;
+
+if ( '' === (string) $ig_mcp_config['token'] && ! $ig_mcp_public ) {
 	http_response_code( 500 );
 	header( 'Content-Type: application/json; charset=utf-8' );
 	echo '{"jsonrpc":"2.0","error":{"code":-32603,"message":"Server token is not configured."},"id":null}';
@@ -167,9 +169,13 @@ if ( $ig_mcp_length > (int) $ig_mcp_config['max_body_bytes'] ) {
 	ig_mcp_fail( 413, -32600, 'Request body too large.' );
 }
 
+$ig_mcp_public    = defined( 'IG_MCP_PUBLIC' ) && IG_MCP_PUBLIC;
+$ig_mcp_limit     = $ig_mcp_public
+	? min( 60, max( 1, (int) $ig_mcp_config['rate_limit'] ) )
+	: (int) $ig_mcp_config['rate_limit'];
 $ig_mcp_wait = ig_mcp_rate_limited(
 	__DIR__ . '/mcp_data',
-	(int) $ig_mcp_config['rate_limit'],
+	$ig_mcp_limit,
 	(int) $ig_mcp_config['rate_window']
 );
 if ( $ig_mcp_wait > 0 ) {
@@ -177,11 +183,13 @@ if ( $ig_mcp_wait > 0 ) {
 	ig_mcp_fail( 429, -32000, 'Too many requests. Retry later.' );
 }
 
-$ig_mcp_auth = ig_mcp_authorization_header();
-if ( ! preg_match( '/^Bearer\s+(\S+)$/i', $ig_mcp_auth, $ig_mcp_match )
-	|| ! hash_equals( (string) $ig_mcp_config['token'], (string) $ig_mcp_match[1] ) ) {
-	header( 'WWW-Authenticate: Bearer realm="imotigreece-mcp"' );
-	ig_mcp_fail( 401, -32001, 'Unauthorized.' );
+if ( ! $ig_mcp_public ) {
+	$ig_mcp_auth = ig_mcp_authorization_header();
+	if ( ! preg_match( '/^Bearer\s+(\S+)$/i', $ig_mcp_auth, $ig_mcp_match )
+		|| ! hash_equals( (string) $ig_mcp_config['token'], (string) $ig_mcp_match[1] ) ) {
+		header( 'WWW-Authenticate: Bearer realm="imotigreece-mcp"' );
+		ig_mcp_fail( 401, -32001, 'Unauthorized.' );
+	}
 }
 
 require $ig_mcp_root . '/vendor/autoload.php';

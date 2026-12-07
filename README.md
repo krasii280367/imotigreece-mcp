@@ -65,6 +65,20 @@ docker run -i --rm -e IG_MCP_TOKEN="<bearer-token>" imotigreece-mcp-stdio
 - The token is passed at runtime and is never baked into the image.
 - Glama: the repository includes `glama.json` and a `Dockerfile` with a stdio entrypoint. The hosted endpoint can also be listed via Glama's hosted connectors/registry sync.
 
+## Public read-only endpoint
+
+For clients that cannot send a Bearer token (for example the OpenAI plugin scan), deploy a tiny wrapper next to the private endpoint:
+
+```php
+<?php
+define( 'IG_MCP_PUBLIC', true );
+require __DIR__ . '/../mcp/mcp-server.php';
+```
+
+Put it at `mcp-open/mcp-server.php` with a rewrite that maps `/mcp-open/` to it. Public mode uses the same read-only tools, skips auth and applies a stricter limit (60 req/60 s per IP). Keep `/mcp/` with Bearer for anything sensitive.
+
+Live public endpoint: https://imotigreece.com/mcp-open/
+
 ## Security
 
 - Static Bearer token; constant-time comparison; token never logged.
